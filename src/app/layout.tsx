@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline} | Whey Protein, Creatine & Supplements`,
+    default: `${siteConfig.name} — Whey Protein, Creatine & Supplements Store in Tiruvallur, Chennai`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -29,6 +29,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: siteConfig.name, description: siteConfig.description },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
+  // Google Search Console / Bing Webmaster "HTML tag" verification codes (content="..." value only)
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = {

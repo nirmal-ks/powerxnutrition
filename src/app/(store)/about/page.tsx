@@ -5,12 +5,37 @@ import { WhyChoose } from "@/components/home/WhyChoose";
 import { ArrowRight } from "@/components/ui/Icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 
+const founderNames = siteConfig.founders.map((f) => f.name).join(" & ");
+
 export const metadata: Metadata = {
-  title: "About Us",
-  description: `${siteConfig.name} is a wholesale & retail sports nutrition store in ${siteConfig.contact.address.district}, Tamil Nadu, selling 100% genuine supplements.`,
+  title: `About Us — Founders ${founderNames}`,
+  description: `${siteConfig.name} is a wholesale & retail sports nutrition store in ${siteConfig.contact.address.district}, Tamil Nadu, founded by ${founderNames}, selling 100% genuine supplements.`,
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: `About ${siteConfig.name} — founded by ${founderNames}`,
+    images: [{ url: siteConfig.founders[0].photo, width: 760, height: 950, alt: `${founderNames}, founders of ${siteConfig.name}` }],
+  },
+};
+
+/** AboutPage + the founders as Person entities, linked to the Store defined in the store layout (#store). */
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: `${siteConfig.url}/about`,
+  name: `About ${siteConfig.name}`,
+  about: {
+    "@id": `${siteConfig.url}/#store`,
+    founder: siteConfig.founders.map((f) => ({
+      "@type": "Person",
+      name: f.name,
+      jobTitle: f.title,
+      image: `${siteConfig.url}${f.photo}`,
+      worksFor: { "@id": `${siteConfig.url}/#store` },
+    })),
+  },
 };
 
 export default function AboutPage() {
@@ -56,7 +81,51 @@ export default function AboutPage() {
           />
         </div>
       </section>
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+      {/* Founders — light, formal "leadership" panel */}
+      <section aria-labelledby="founders-heading" className="bg-[#f5f3ef] py-20 text-zinc-900">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div data-reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b07800]">Leadership</p>
+            <h2 id="founders-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Meet the founders of {siteConfig.name}
+            </h2>
+            <div className="mx-auto mt-5 h-px w-16 bg-[#b07800]" />
+            <p className="mt-5 text-sm leading-relaxed text-zinc-600 sm:text-base">
+              {siteConfig.founders.map((f) => f.name).join(" and ")} started {siteConfig.name} in Veppampattu, Tiruvallur to bring 100% genuine
+              supplements and honest guidance to every lifter.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:gap-12">
+            {siteConfig.founders.map((f, i) => (
+              <article
+                key={f.photo}
+                data-reveal={i === 0 ? "left" : "right"}
+                itemScope
+                itemType="https://schema.org/Person"
+                className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_20px_50px_-25px_rgba(0,0,0,0.25)]"
+              >
+                <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#ffffff_0%,#ece8e1_70%,#e2ddd4_100%)]">
+                  <Image
+                    src={f.photo}
+                    alt={`${f.name} — ${f.title}, ${siteConfig.name}, Veppampattu, Tiruvallur`}
+                    fill
+                    sizes="(max-width: 640px) 92vw, 46vw"
+                    className="object-contain object-bottom"
+                    itemProp="image"
+                  />
+                </div>
+                <div className="border-t border-zinc-200 p-6 text-center sm:p-8">
+                  <h3 itemProp="name" className="text-2xl font-semibold tracking-tight text-zinc-900">{f.name}</h3>
+                  <p itemProp="jobTitle" className="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#b07800]">{f.title}</p>
+                  <p itemProp="description" className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-zinc-600">{f.bio}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <JsonLd data={aboutJsonLd} />
+      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
         <SectionHeading eyebrow="Our promise" title="What we" highlight="stand for" align="center" />
         <WhyChoose />
       </section>

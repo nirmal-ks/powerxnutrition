@@ -6,18 +6,20 @@ import { INTRO_KEY, SOUND_KEY } from "@/lib/theme";
 
 const DURATION = 4700; // ms — keep in sync with the CSS timeline in globals.css
 /**
- * The two PowerX founders (background removed, same framing & size).
- * Left starts with founder A, right with founder B; on each heartbeat they flip in 3D and swap sides.
+ * Athlete portraits framing the logo (made from public/lifestyle photos, edges feathered into the dark,
+ * all the same 760×1200 size). Each side flips in 3D on the heartbeats and swaps to a second athlete.
+ * (The owners are featured on the About page instead — public/team/.)
  */
-const FOUNDERS = { a: "/intro/founder-a.webp", b: "/intro/founder-b.webp", w: 760, h: 1200 };
-/** Each founder also has a blurred, darkened copy of his own gym scene behind him ("-bg"), so he looks photographed, not cut out. */
+const ATHLETES = { w: 760, h: 1200 };
+const athlete = (n: number) => `/intro/athlete-${n}.webp`;
+/** Each portrait also has a blurred, darkened copy of its own gym scene behind it ("-bg"). */
 const bgOf = (src: string) => src.replace(".webp", "-bg.webp");
 const SIDES = [
-  { side: "l", first: FOUNDERS.a, second: FOUNDERS.b },
-  { side: "r", first: FOUNDERS.b, second: FOUNDERS.a },
+  { side: "l", first: athlete(1), second: athlete(3) },
+  { side: "r", first: athlete(2), second: athlete(4) },
 ] as const;
 
-/** Glowing embers rising behind the owners (deterministic, so server and client match). */
+/** Glowing embers rising behind the athletes (deterministic, so server and client match). */
 const EMBERS = Array.from({ length: 22 }, (_, i) => ({
   left: (i * 37) % 100,
   size: 2 + ((i * 7) % 4),
@@ -111,7 +113,7 @@ export function Intro() {
       <div className="px-door px-door-l" />
       <div className="px-door px-door-r" />
 
-      {/* The owners — silhouettes on the entry screen, lit up and flexing when the intro plays */}
+      {/* The athletes — silhouettes on the entry screen, lit up and flexing when the intro plays */}
       <div className="px-owners" aria-hidden>
         <div className="px-grid px-grid-on" />
         <div className="px-embers">
@@ -124,22 +126,22 @@ export function Intro() {
           ))}
         </div>
         {SIDES.map(({ side, first, second }) => (
-          <div key={side} className={`px-own px-own-${side}`} style={{ aspectRatio: `${FOUNDERS.w} / ${FOUNDERS.h}` }}>
+          <div key={side} className={`px-own px-own-${side}`} style={{ aspectRatio: `${ATHLETES.w} / ${ATHLETES.h}` }}>
             <div className="px-own-enter">
               <div className="px-own-sway">
                 <div className="px-own-body">
                   <div className="px-swap px-swap-1">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={bgOf(first)} alt="" width={FOUNDERS.w} height={FOUNDERS.h} className="px-bgpanel" />
+                    <img src={bgOf(first)} alt="" width={ATHLETES.w} height={ATHLETES.h} className="px-bgpanel" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={first} alt="" width={FOUNDERS.w} height={FOUNDERS.h} fetchPriority="high" />
+                    <img src={first} alt="" width={ATHLETES.w} height={ATHLETES.h} fetchPriority="high" />
                     <span className="px-own-sweep" style={{ maskImage: `url(${first})`, WebkitMaskImage: `url(${first})` }} />
                   </div>
                   <div className="px-swap px-swap-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={bgOf(second)} alt="" width={FOUNDERS.w} height={FOUNDERS.h} className="px-bgpanel" />
+                    <img src={bgOf(second)} alt="" width={ATHLETES.w} height={ATHLETES.h} className="px-bgpanel" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={second} alt="" width={FOUNDERS.w} height={FOUNDERS.h} />
+                    <img src={second} alt="" width={ATHLETES.w} height={ATHLETES.h} />
                     <span className="px-own-sweep" style={{ maskImage: `url(${second})`, WebkitMaskImage: `url(${second})` }} />
                   </div>
                 </div>

@@ -22,12 +22,16 @@ export function Footer() {
               <a href={whatsappLink("Hi PowerX Nutrition!")} target="_blank" rel="noopener" aria-label="WhatsApp" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 transition hover:bg-[#25d366] hover:text-snow">
                 <WhatsAppIcon size={18} />
               </a>
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 transition hover:bg-gradient-to-br hover:from-fuchsia-600 hover:to-orange-500">
-                <InstagramIcon size={18} />
-              </a>
-              <a href={siteConfig.social.youtube} target="_blank" rel="noopener" aria-label="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 transition hover:bg-red-600">
-                <YoutubeIcon size={18} />
-              </a>
+              {siteConfig.social.instagram && (
+                <a href={siteConfig.social.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 transition hover:bg-gradient-to-br hover:from-fuchsia-600 hover:to-orange-500">
+                  <InstagramIcon size={18} />
+                </a>
+              )}
+              {siteConfig.social.youtube && (
+                <a href={siteConfig.social.youtube} target="_blank" rel="noopener" aria-label="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 transition hover:bg-red-600">
+                  <YoutubeIcon size={18} />
+                </a>
+              )}
             </div>
           </div>
 

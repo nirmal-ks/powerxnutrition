@@ -25,6 +25,7 @@ export function Hero({ slides, productCount, brandCount }: { slides: HeroSlide[]
             <span className="animate-fade-up block [animation-delay:80ms]">Fuel Your</span>
             <span className="animate-fade-up block text-gold-gradient [animation-delay:160ms]">Better</span>
             <span className="animate-fade-up block text-outline [animation-delay:240ms]">Tomorrow</span>
+            <span className="sr-only"> — PowerX Nutrition, supplement store in Veppampattu, Tiruvallur</span>
           </h1>
           <p className="animate-fade-up mt-6 max-w-lg text-base leading-relaxed text-zinc-300 [animation-delay:320ms] sm:text-lg">
             Premium whey protein, creatine, mass gainers & pre-workouts from the world&apos;s top brands —

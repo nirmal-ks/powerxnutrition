@@ -20,12 +20,17 @@ import { getCatalog } from "@/lib/store";
 const storeJsonLd = {
   "@context": "https://schema.org",
   "@type": "Store",
+  "@id": `${siteConfig.url}/#store`,
   name: siteConfig.name,
   slogan: siteConfig.tagline,
   url: siteConfig.url,
   telephone: `+91${siteConfig.contact.phone}`,
   email: siteConfig.contact.email,
   image: `${siteConfig.url}/opengraph-image`,
+  logo: `${siteConfig.url}/icons/icon-512.png`,
+  sameAs: [siteConfig.contact.mapsUrl, siteConfig.social.instagram, siteConfig.social.youtube].filter(Boolean),
+  founder: siteConfig.founders.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.title })),
+  areaServed: ["Veppampattu", "Tiruvallur", "Chennai", "Tamil Nadu", "India"],
   priceRange: "₹₹",
   address: {
     "@type": "PostalAddress",
@@ -40,6 +45,18 @@ const storeJsonLd = {
   openingHours: schemaOpeningHours(),
   paymentAccepted: "Cash, UPI",
   currenciesAccepted: "INR",
+};
+
+// Helps Google show "PowerX Nutrition" as the site name in results.
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
+  name: siteConfig.name,
+  alternateName: [siteConfig.shortName, "PowerX Nutrition Veppampattu"],
+  url: siteConfig.url,
+  publisher: { "@id": `${siteConfig.url}/#store` },
+  inLanguage: "en-IN",
 };
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
@@ -75,6 +92,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <SideGym />
       <RevealObserver />
       <JsonLd data={storeJsonLd} />
+      <JsonLd data={websiteJsonLd} />
     </CartProvider>
   );
 }

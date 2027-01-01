@@ -84,9 +84,26 @@ export const siteConfig = {
     whatsapp: true,
   },
 
+  /** Owners shown on the About page ("Meet the founders"). Photos live in public/team/. */
+  founders: [
+    {
+      name: "Basha Niyamath",
+      title: "Founder · Head of Marketing",
+      photo: "/team/basha-niyamath.webp",
+      bio: "Leads the PowerX Nutrition brand, marketing and customer outreach — growing a community of lifters, athletes and gyms who trust us for genuine supplements.",
+    },
+    {
+      name: "Vinoth Kumar",
+      title: "Founder · Head of Operations",
+      photo: "/team/vinoth-kumar-portrait.webp",
+      bio: "Runs store operations, sourcing and inventory — making sure every product comes from authorised distributors with fresh expiry dates and reaches customers on time.",
+    },
+  ],
+
+  /** Leave empty to hide the icon. Real profile links also tell Google these accounts are this shop. */
   social: {
-    instagram: "https://instagram.com/",
-    youtube: "https://youtube.com/",
+    instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL, ""),
+    youtube: env(process.env.NEXT_PUBLIC_YOUTUBE_URL, ""),
   },
 } as const;
 

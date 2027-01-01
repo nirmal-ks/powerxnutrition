@@ -371,7 +371,7 @@ html:not([data-intro="off"]) body:has(.px-intro) { overflow: hidden; }
 @keyframes px-glow { 0%, 100% { text-shadow: 0 0 20px rgb(225 6 0 / 0.6), 0 0 50px rgb(225 6 0 / 0.3); } 50% { text-shadow: 0 0 40px rgb(225 6 0 / 1), 0 0 110px rgb(225 6 0 / 0.7); } }
 @keyframes px-enter-pulse { 0% { box-shadow: 0 0 0 0 rgb(225 6 0 / 0.55), 0 20px 50px -10px rgb(225 6 0 / 0.8), inset 0 2px 0 rgb(255 255 255 / 0.3); } 100% { box-shadow: 0 0 0 26px rgb(225 6 0 / 0), 0 20px 50px -10px rgb(225 6 0 / 0.8), inset 0 2px 0 rgb(255 255 255 / 0.3); } }
 
-/* The owners (public/intro/owner-*.webp) — shared by the entry gate and the intro */
+/* The athletes (public/intro/athlete-*.webp) — shared by the entry gate and the intro */
 .px-owners { position: absolute; inset: 0; z-index: 1; pointer-events: none; perspective: 1400px; }
 .px-own { position: absolute; bottom: 0; height: min(86vh, 920px); }
 .px-own-l { left: max(1vw, calc(50% - 47rem)); }

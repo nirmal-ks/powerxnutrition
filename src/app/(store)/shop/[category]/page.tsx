@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const cat = categoryBySlug((await params).category);
   if (!cat) return {};
   return {
-    title: `Buy ${cat.name} Online — Best Price, 100% Genuine`,
+    title: `Buy ${cat.name} Online in Tiruvallur & Chennai — Best Price, 100% Genuine`,
     description: `Shop genuine ${cat.name.toLowerCase()} at PowerX Nutrition. ${cat.benefits.join(", ")}. Cash on Delivery & UPI. Fast delivery across India.`,
     alternates: { canonical: `/shop/${cat.slug}` },
   };
